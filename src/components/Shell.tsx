@@ -1,6 +1,7 @@
 // import { Link } from "@tanstack/react-router";
 import type { PropsWithChildren } from "react";
 import { Atom, Shield, Skull, Sparkles } from "lucide-react";
+import { SidebarButton } from "./ui/SidebarButton";
 // import bg from "/omnitrix-bg.mp4";
 
 const items = [
@@ -22,12 +23,7 @@ export function AppShell({ children }: PropsWithChildren) {
         </a>
         <nav className="flex flex-col gap-2">
           {items.map(({ to, label, icon: Icon }) => (
-            <a key={to} href={to}
-              className="flex items-center gap-3 rounded-2xl px-3 py-3 font-display text-md tracking-wider transition hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
-              >
-              <Icon className="h-5 w-5 shrink-0" />
-              <span className="hidden md:inline">{label}</span>
-            </a>
+            <SidebarButton key={to} to={to} label={label} Icon={Icon}/>
           ))}
         </nav>
         <p className="mt-auto hidden px-2 text-xs text-muted-foreground md:block">It's hero time!</p>

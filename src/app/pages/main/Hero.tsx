@@ -1,7 +1,6 @@
 
 // import { createFileRoute, Link } from "@tanstack/react-router";
-import { Hourglass} from "lucide-react";
-import { AppShell } from "@/components/Hero";
+import { AppShell } from "@/components/Shell";
 import { Button } from "@/components/ui/button";
 
 // export const Route = createFileRoute("/")({
@@ -14,18 +13,30 @@ import { Button } from "@/components/ui/button";
 //   component: App,
 // });
 
-export function App() {
+export function Hero() {
   return (
     <AppShell>
-      <section className="flex min-h-[calc(100vh-4rem)] items-center">
+      <section className="flex min-h-[calc(100vh-4rem)] justify-center items-center">
         <div className="glass max-w-3xl rounded-4xl p-10 md:p-14">
-          <span className="inline-flex items-center gap-2 rounded-full bg-primary/15 px-4 py-1 font-display text-xs tracking-widest text-primary">
-            <img src="./img/omnitrix-icon.png" className="h-3 w-3"/> OMNITRIX ONLINE</span>
-          <h1 className="mt-6 font-display text-5xl font-black uppercase leading-tight tracking-wider md:text-7xl">It's <span className="text-primary text-glow">Hero</span> Time</h1>
-          <p className="mt-6 text-lg text-muted-foreground">Dial in the DNA of over a million alien species. Meet the heroes, face the villains and discover the secrets of the Ben 10 universe.</p>
+          {/* <span className="inline-flex items-center gap-2 rounded-full bg-primary/15 px-4 py-1 font-display text-xs tracking-widest text-primary"> */}
+            {/* <img src="./img/omnitrix-icon.png" className="h-3 w-3"/> OMNITRIX ONLINE */}
+          {/* </span> */}
+          <h1 className="mt-6 font-display text-5xl font-black uppercase leading-tight tracking-wider md:text-7xl">Es Hora de ser <span className="text-primary text-glow">Héroe</span></h1>
+          {/* <p className="mt-6 text-lg text-muted-foreground">Dial in the DNA of over a million alien species. Meet the heroes, face the villains and discover the secrets of the Ben 10 universe.</p> */}
+          <p className="mt-6 text-lg text-muted-foreground">Accede al ADN de los primeros alienígenas del universo de Ben 10, conoce a los héroes de esta aventura, a los malvados villanos y más.</p>
           <div className="mt-8 flex flex-wrap gap-4">
-            <Button size="lg" className="glow rounded-full font-display tracking-wider"><a href="/aliens"><Hourglass /> Explore aliens</a></Button>
-            <Button size="lg" variant="outline" className="glass rounded-full font-display tracking-wider"><a href="/villains">Meet the villains</a></Button>
+            <a href="/aliens" className="rounded-full">
+              <Button className="glow flex px-4 py-2 h-fit w-fit">
+                <img src="./img/omnitrix-icon.png" className="h-12 aspect-square"/>
+                <span className="tracking-wider font-display text-xl">Explora los Aliens</span>
+              </Button>
+            </a>
+            <a href="/villains" className="rounded-full">
+              <Button variant={"outline"} className="glass flex px-4 py-2 h-fit w-fit">
+                <img src="./img/omnitrix-icon.png" className="h-12 aspect-square"/>
+                <span className="tracking-wider font-display text-xl">Conoce a los villanos</span>
+              </Button>
+            </a>
           </div>
         </div>
       </section>
