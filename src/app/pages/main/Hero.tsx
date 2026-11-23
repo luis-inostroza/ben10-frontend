@@ -1,7 +1,7 @@
 
 // import { createFileRoute, Link } from "@tanstack/react-router";
 import { Hourglass} from "lucide-react";
-import { Hero } from "@/components/Hero";
+import { AppShell } from "@/components/Hero";
 import { Button } from "@/components/ui/button";
 
 // export const Route = createFileRoute("/")({
@@ -16,7 +16,7 @@ import { Button } from "@/components/ui/button";
 
 export function App() {
   return (
-    <Hero>
+    <AppShell>
       <section className="flex min-h-[calc(100vh-4rem)] items-center">
         <div className="glass max-w-3xl rounded-4xl p-10 md:p-14">
           <span className="inline-flex items-center gap-2 rounded-full bg-primary/15 px-4 py-1 font-display text-xs tracking-widest text-primary">
@@ -29,6 +29,6 @@ export function App() {
           </div>
         </div>
       </section>
-    </Hero>
+    </AppShell>
   );
 }

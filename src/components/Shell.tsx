@@ -10,7 +10,7 @@ const items = [
   { to: "/other", label: "Other", icon: Sparkles },
 ] as const;
 
-export function Hero({ children }: PropsWithChildren) {
+export function AppShell({ children }: PropsWithChildren) {
   return (
     <div className="relative min-h-screen overflow-hidden text-foreground">
       <video className="fixed inset-0 -z-20 h-full w-full object-cover" src={'./video/omnitrix-bg.webm'} autoPlay muted loop playsInline />
@@ -32,7 +32,9 @@ export function Hero({ children }: PropsWithChildren) {
         </nav>
         <p className="mt-auto hidden px-2 text-xs text-muted-foreground md:block">It's hero time!</p>
       </aside>
-      <main className="pl-28 pr-4 py-4 md:pl-72 md:pr-8 md:py-8">{children}</main>
+      <main className="pl-28 pr-4 py-4 md:pl-72 md:pr-8 md:py-8">
+        {children}
+      </main>
     </div>
   );
 }
