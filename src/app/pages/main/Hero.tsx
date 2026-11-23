@@ -3,16 +3,6 @@
 import { AppShell } from "@/components/Shell";
 import { Button } from "@/components/ui/button";
 
-// export const Route = createFileRoute("/")({
-//   head: () => ({ meta: [
-//     { title: "Omniverse — Ben 10 Fan Universe" },
-//     { name: "description", content: "Explore aliens, heroes and villains of the Ben 10 universe." },
-//     { property: "og:title", content: "Omniverse — Ben 10 Fan Universe" },
-//     { property: "og:description", content: "Explore aliens, heroes and villains of the Ben 10 universe." },
-//   ] }),
-//   component: App,
-// });
-
 export function Hero() {
   return (
     <AppShell>
