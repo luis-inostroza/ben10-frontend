@@ -24,7 +24,6 @@ export function Hero({ children }: PropsWithChildren) {
           {items.map(({ to, label, icon: Icon }) => (
             <a key={to} href={to}
               className="flex items-center gap-3 rounded-2xl px-3 py-3 font-display text-md tracking-wider transition hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
-              // activeProps={{ className: "bg-sidebar-accent text-sidebar-accent-foreground glow" }}
               >
               <Icon className="h-5 w-5 shrink-0" />
               <span className="hidden md:inline">{label}</span>
@@ -37,26 +36,3 @@ export function Hero({ children }: PropsWithChildren) {
     </div>
   );
 }
-
-// export function Cards({ data }: { data: { name: string; desc: string }[] }) {
-//   return (
-//     <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-//       {data.map((d) => (
-//         <div key={d.name} className="glass rounded-3xl p-6 transition hover:-translate-y-1 hover:glow">
-//           <div className="mb-4 grid h-10 w-10 place-items-center rounded-full bg-primary/20 text-primary"><Hourglass className="h-5 w-5" /></div>
-//           <h3 className="font-display text-xl font-bold text-primary">{d.name}</h3>
-//           <p className="mt-2 text-sm text-muted-foreground">{d.desc}</p>
-//         </div>
-//       ))}
-//     </div>
-//   );
-// }
-
-// export function PageHead({ title, subtitle }: { title: string; subtitle: string }) {
-//   return (
-//     <header className="glass mb-8 rounded-3xl p-8">
-//       <h1 className="font-display text-4xl font-black uppercase tracking-widest text-primary text-glow md:text-5xl">{title}</h1>
-//       <p className="mt-3 max-w-2xl text-muted-foreground">{subtitle}</p>
-//     </header>
-//   );
-// }
