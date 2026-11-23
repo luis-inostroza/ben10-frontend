@@ -1,11 +1,9 @@
 
 // import { createFileRoute, Link } from "@tanstack/react-router";
-import { AppShell } from "@/components/Shell";
 import { Button } from "@/components/ui/button";
 
 export function Hero() {
   return (
-    <AppShell>
       <section className="flex min-h-[calc(100vh-4rem)] justify-center items-center">
         <div className="glass max-w-3xl rounded-4xl p-10 md:p-14">
           {/* <span className="inline-flex items-center gap-2 rounded-full bg-primary/15 px-4 py-1 font-display text-xs tracking-widest text-primary"> */}
@@ -30,6 +28,5 @@ export function Hero() {
           </div>
         </div>
       </section>
-    </AppShell>
   );
 }

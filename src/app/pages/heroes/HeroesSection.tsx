@@ -1,6 +1,6 @@
 
 export const HeroesSection = () => {
   return (
-    <div>HeroesSection</div>
+      <div>HeroesSection</div>
   )
 }
