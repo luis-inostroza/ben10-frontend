@@ -1,3 +1,4 @@
+import { HeroCard } from "@/components/ui/HeroCard"
 
 const heroes_mock_data = [
   {
@@ -27,7 +28,12 @@ const heroes_mock_data = [
 
 export const HeroesSection = () => {
   return (
-      
-      
+    <section className="grid gap-2.5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
+      {
+        heroes_mock_data.map((hero)=>{
+          return <HeroCard hero={hero}/>
+        })
+      }
+    </section>
   )
 }

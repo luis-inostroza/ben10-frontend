@@ -1,7 +1,7 @@
 // import { getAliens } from "@/app/api/actions/getAliens";
 // import { useEffect } from "react"
 
-import { AlienCard } from "@/components/ui/Ben10Card";
+import { AlienCard } from "@/components/ui/AlienCard";
 
 const mock_aliens_data = [
   {
