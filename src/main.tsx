@@ -1,10 +1,11 @@
 import { StrictMode } from "react";
 import { createRoot } from 'react-dom/client';
 import './index.css'
-import { Hero } from "./app/pages/main/Hero";
+import { RouterProvider } from "react-router";
+import { AppRouter } from "./app/router/app-router";
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <Hero/>
+    <RouterProvider router={AppRouter}/>
   </StrictMode>
 )
