@@ -87,7 +87,7 @@ export const heroes_mock_data = [
   },
 ];
 
-export const mock_aliens_data = [
+export const aliens_mock_data = [
   {
     id: 1,
     name: {

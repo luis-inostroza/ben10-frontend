@@ -1,4 +1,4 @@
-import { mock_aliens_data as aliens_data } from "@/app/mocks/mock.data";
+import { aliens_mock_data as aliens_data } from "@/app/mocks/mock.data";
 import { AlienCard } from "@/components/ui/AlienCard";
 
 export const AliensSection = () => {
