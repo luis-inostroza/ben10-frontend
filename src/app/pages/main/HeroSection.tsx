@@ -1,8 +1,9 @@
 
 // import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router";
 
-export function Hero() {
+export function HeroSection() {
   return (
       <section className="flex min-h-[calc(100vh-4rem)] justify-center items-center">
         <div className="glass max-w-3xl rounded-4xl p-10 md:p-14">
@@ -13,18 +14,18 @@ export function Hero() {
           {/* <p className="mt-6 text-lg text-muted-foreground">Dial in the DNA of over a million alien species. Meet the heroes, face the villains and discover the secrets of the Ben 10 universe.</p> */}
           <p className="mt-6 text-lg text-muted-foreground">Accede al ADN de los primeros alienígenas del universo de Ben 10, conoce a los héroes de esta aventura, a los malvados villanos y más.</p>
           <div className="mt-8 flex flex-wrap gap-4">
-            <a href="/aliens" className="rounded-full">
+            <Link to="/aliens" className="rounded-full">
               <Button className="glow flex px-4 py-2 h-fit w-fit">
                 <img src="./img/omnitrix-icon.png" className="h-12 aspect-square"/>
                 <span className="tracking-wider font-display text-xl">Explora los Aliens</span>
               </Button>
-            </a>
-            <a href="/villains" className="rounded-full">
+            </Link>
+            <Link to="/villains" className="rounded-full">
               <Button variant={"outline"} className="glass flex px-4 py-2 h-fit w-fit">
                 <img src="./img/omnitrix-icon.png" className="h-12 aspect-square"/>
                 <span className="tracking-wider font-display text-xl">Conoce a los villanos</span>
               </Button>
-            </a>
+            </Link>
           </div>
         </div>
       </section>
