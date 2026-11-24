@@ -65,14 +65,10 @@ export function HeroCard({ hero }: { hero: Hero }) {
         }
       }}
     >
-      <span
-        aria-hidden
-        className="pointer-events-none absolute -inset-6 -z-10 rounded-[3rem] bg-sky-400/20 blur-3xl"
-      />
       <div className="atropos-scale">
         <div className="atropos-rotate">
           <div className="atropos-inner">
-            <Card className="group/card relative isolate gap-0 overflow-hidden rounded-3xl border border-sky-300/25 bg-slate-950/90 py-0 text-slate-100 shadow-[0_0_40px_rgba(56,189,248,0.18),inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-xl w-full aspect-2/3">
+            <Card className="group/card relative isolate gap-0 overflow-hidden rounded-3xl border border-sky-300/25 bg-linear-to-br from-sky-950 via-slate-950 to-blue-950 py-0 text-slate-100 shadow-[0_0_40px_rgba(56,189,248,0.18),inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-xl w-full aspect-2/3">
               <div className="flex h-full flex-col justify-start p-4">
                 <div className="relative flex h-[70%] min-h-0 w-full shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-sky-400/10">
                   <span

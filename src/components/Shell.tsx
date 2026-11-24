@@ -19,7 +19,7 @@ export function AppShell(){
   return (
     <div className="relative min-h-screen overflow-hidden text-foreground">
       <video className="fixed inset-0 -z-20 h-full w-full object-cover" src={'/video/omnitrix-bg.webm'} autoPlay muted loop playsInline />
-      <div className="fixed inset-0 -z-10 bg-background/60" />
+      {/* <div className="fixed inset-0 -z-10 bg-background/60" /> */}
       <aside className="glass fixed left-4 right-4 top-4 z-10 flex h-20 items-center justify-between rounded-3xl px-3 py-2 md:bottom-4 md:right-auto md:h-auto md:w-60 md:flex-col md:items-stretch md:justify-start md:gap-3 md:px-4 md:py-6">
         <Link to="/" className="flex h-12 w-12 shrink-0 items-center gap-3 md:h-20 md:w-auto">
           <img className="h-full aspect-square" src="/img/omnitrix-icon.png"/>
