@@ -1,7 +1,7 @@
 // import { Link } from "@tanstack/react-router";
 
 import { useState } from "react";
-import { Atom, Menu, Shield, Skull, Sparkles, X } from "lucide-react";
+import { Atom, Menu, Shield, Skull, Star, X } from "lucide-react";
 import { SidebarButton } from "./ui/SidebarButton";
 import { Link, Outlet } from "react-router";
 // import bg from "/omnitrix-bg.mp4";
@@ -10,7 +10,7 @@ const items = [
   { to: "/aliens", label: "Aliens", icon: Atom },
   { to: "/heroes", label: "Heroes", icon: Shield },
   { to: "/villains", label: "Villains", icon: Skull },
-  { to: "/other", label: "Other", icon: Sparkles },
+  { to: "/favorites", label: "Favorites", icon: Star},
 ] as const;
 
 export function AppShell(){

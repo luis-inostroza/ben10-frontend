@@ -4,6 +4,7 @@ import { AliensSection } from "../pages/aliens/AliensSection";
 import { HeroesSection } from "../pages/heroes/HeroesSection";
 import { VillainsSection } from "../pages/villains/VillainsSection";
 import { AppShell } from "@/components/Shell";
+import { FavoritesSection } from "../pages/favorites/FavoritesSection";
 
 export const AppRouter = createBrowserRouter([
   {
@@ -24,6 +25,10 @@ export const AppRouter = createBrowserRouter([
       {
         path: "/villains",
         element: <VillainsSection />,
+      },
+      {
+        path: "/favorites",
+        element: <FavoritesSection />,
       },
     ],
   },
