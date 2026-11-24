@@ -57,7 +57,7 @@ export const VillainCard = ({villain}:{villain:Villain}) => {
       tabIndex={0}
       role="button"
       aria-expanded={descriptionOpen}
-      aria-controls={`hero-description-${villain.id}`}
+      aria-controls={`villain-description-${villain.id}`}
       aria-label={villain.name}
       onClick={() => setDescriptionOpen((open) => !open)}
       onKeyDown={(event) => {
@@ -70,11 +70,11 @@ export const VillainCard = ({villain}:{villain:Villain}) => {
       <div className="atropos-scale">
         <div className="atropos-rotate">
           <div className="atropos-inner">
-            <Card className="group/card relative isolate gap-0 overflow-hidden rounded-3xl border border-sky-300/25 bg-linear-to-br from-sky-950 via-slate-950 to-blue-950 py-0 text-slate-100 shadow-[0_0_40px_rgba(56,189,248,0.18),inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-xl w-full aspect-2/3">
+            <Card className="group/card relative isolate gap-0 overflow-hidden rounded-3xl border border-red-300/25 bg-linear-to-br from-red-950 via-slate-950 to-rose-950 py-0 text-slate-100 shadow-[0_0_40px_rgba(248,113,113,0.2),inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-xl w-full aspect-2/3">
               <div className="flex h-full flex-col justify-start p-4">
-                <div className="relative flex h-[70%] min-h-0 w-full shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-sky-400/10">
+                <div className="relative flex h-[70%] min-h-0 w-full shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-red-400/10">
                   <span
-                    className="absolute left-4 top-4 z-10 rounded-full border border-sky-300/40 bg-slate-950/70 px-3 py-1 text-sm text-cyan-200"
+                    className="absolute left-4 top-4 z-10 rounded-full border border-red-300/40 bg-slate-950/70 px-3 py-1 text-sm text-rose-200"
                     data-atropos-offset="7"
                   >
                     #{String(villain.id).padStart(3, "0")}
@@ -82,7 +82,7 @@ export const VillainCard = ({villain}:{villain:Villain}) => {
                   <img
                     src={villain.img}
                     alt={villain.name}
-                    className="h-full w-full object-contain p-8 drop-shadow-[0_0_25px_rgba(56,189,248,0.55)]"
+                    className="h-full w-full object-contain p-8 drop-shadow-[0_0_25px_rgba(248,113,113,0.55)]"
                     data-atropos-offset="5"
                     loading="lazy"
                     decoding="async"
@@ -93,19 +93,19 @@ export const VillainCard = ({villain}:{villain:Villain}) => {
                   data-atropos-offset="2"
                 >
                   <div className="min-w-0">
-                    <h2 className="wrap-break-word font-display text-[clamp(1.25rem,2vw,1.875rem)] font-extrabold leading-tight text-cyan-200 drop-shadow-[0_0_12px_rgba(34,211,238,0.65)]">
+                    <h2 className="wrap-break-word font-display text-[clamp(1.25rem,2vw,1.875rem)] font-extrabold leading-tight text-rose-200 drop-shadow-[0_0_12px_rgba(251,113,133,0.65)]">
                       {villain.name}
                     </h2>
                   </div>
                 </CardContent>
               </div>
               <div
-                id={`hero-description-${villain.id}`}
-                className={`absolute inset-x-0 bottom-0 z-20 flex h-1/2 items-center justify-center overflow-y-auto rounded-none border-x-0 border-b-0 border-t border-sky-300/25 bg-slate-950/90 px-5 py-4 text-center text-sky-100 shadow-[0_-8px_32px_rgba(56,189,248,0.12)] backdrop-blur-xl transition-transform duration-300 ease-out group-hover/card:translate-y-0 motion-reduce:transition-none ${
+                id={`villain-description-${villain.id}`}
+                className={`absolute inset-x-0 bottom-0 z-20 flex h-1/2 items-center justify-center overflow-y-auto rounded-none border-x-0 border-b-0 border-t border-red-300/25 bg-slate-950/90 px-5 py-4 text-center text-rose-100 shadow-[0_-8px_32px_rgba(248,113,113,0.12)] backdrop-blur-xl transition-transform duration-300 ease-out group-hover/card:translate-y-0 motion-reduce:transition-none ${
                   descriptionOpen ? "translate-y-0" : "translate-y-full"
                 }`}
               >
-                <p className="text-sm leading-relaxed text-sky-100">
+                <p className="text-sm leading-relaxed text-rose-100">
                   {villain.description}
                 </p>
               </div>
