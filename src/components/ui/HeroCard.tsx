@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 
 export type Hero = {
@@ -11,6 +11,7 @@ export type Hero = {
 
 export function HeroCard({ hero }: { hero: Hero }) {
   const rootRef = useRef<HTMLDivElement>(null);
+  const [descriptionOpen, setDescriptionOpen] = useState(false);
 
   useEffect(() => {
     const el = rootRef.current;
@@ -52,8 +53,17 @@ export function HeroCard({ hero }: { hero: Hero }) {
       ref={rootRef}
       className="atropos atropos-highlight"
       tabIndex={0}
-      role="group"
-      aria-label={`${hero.name})`}
+      role="button"
+      aria-expanded={descriptionOpen}
+      aria-controls={`hero-description-${hero.id}`}
+      aria-label={hero.name}
+      onClick={() => setDescriptionOpen((open) => !open)}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          setDescriptionOpen((open) => !open);
+        }
+      }}
     >
       <span
         aria-hidden
@@ -92,7 +102,10 @@ export function HeroCard({ hero }: { hero: Hero }) {
                 </CardContent>
               </div>
               <div
-                className="absolute inset-x-0 bottom-0 z-20 flex h-1/2 translate-y-full items-center justify-center overflow-y-auto rounded-none border-x-0 border-b-0 border-t border-sky-300/25 bg-slate-950/90 px-5 py-4 text-center text-sky-100 shadow-[0_-8px_32px_rgba(56,189,248,0.12)] backdrop-blur-xl transition-transform duration-300 ease-out group-hover/card:translate-y-0 group-focus-within/card:translate-y-0 motion-reduce:transition-none"
+                id={`hero-description-${hero.id}`}
+                className={`absolute inset-x-0 bottom-0 z-20 flex h-1/2 items-center justify-center overflow-y-auto rounded-none border-x-0 border-b-0 border-t border-sky-300/25 bg-slate-950/90 px-5 py-4 text-center text-sky-100 shadow-[0_-8px_32px_rgba(56,189,248,0.12)] backdrop-blur-xl transition-transform duration-300 ease-out group-hover/card:translate-y-0 motion-reduce:transition-none ${
+                  descriptionOpen ? "translate-y-0" : "translate-y-full"
+                }`}
               >
                 <p className="text-sm leading-relaxed text-sky-100">
                   {hero.description}

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 
 export type Alien = {
@@ -11,6 +11,7 @@ export type Alien = {
 
 export function AlienCard({ alien }: { alien: Alien }) {
   const rootRef = useRef<HTMLDivElement>(null);
+  const [descriptionOpen, setDescriptionOpen] = useState(false);
 
   useEffect(() => {
     const el = rootRef.current;
@@ -52,8 +53,17 @@ export function AlienCard({ alien }: { alien: Alien }) {
       ref={rootRef}
       className="atropos atropos-highlight"
       tabIndex={0}
-      role="group"
+      role="button"
+      aria-expanded={descriptionOpen}
+      aria-controls={`alien-description-${alien.id}`}
       aria-label={`${alien.name.latinSpanishName} (${alien.name.originalName})`}
+      onClick={() => setDescriptionOpen((open) => !open)}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          setDescriptionOpen((open) => !open);
+        }
+      }}
     >
       <span
         aria-hidden
@@ -95,7 +105,10 @@ export function AlienCard({ alien }: { alien: Alien }) {
                 </CardContent>
               </div>
               <div
-                className="glass absolute inset-x-0 bottom-0 z-20 flex h-1/2 translate-y-full items-center justify-center overflow-y-auto rounded-none border-x-0 border-b-0 px-5 py-4 text-center transition-transform duration-300 ease-out group-hover/card:translate-y-0 group-focus-within/card:translate-y-0 motion-reduce:transition-none"
+                id={`alien-description-${alien.id}`}
+                className={`glass absolute inset-x-0 bottom-0 z-20 flex h-1/2 items-center justify-center overflow-y-auto rounded-none border-x-0 border-b-0 px-5 py-4 text-center transition-transform duration-300 ease-out group-hover/card:translate-y-0 motion-reduce:transition-none ${
+                  descriptionOpen ? "translate-y-0" : "translate-y-full"
+                }`}
                 style={{
                   backgroundColor:
                     "color-mix(in oklch, var(--background) 92%, transparent)",
