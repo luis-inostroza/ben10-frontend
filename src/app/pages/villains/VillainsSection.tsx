@@ -1,5 +1,6 @@
-import { VillainCard } from "@/components/ui/VillainCard";
+// import { VillainCard } from "@/components/ui/VillainCard";
 import { villains_mock_data as villains_data } from "@/app/mocks/mock.data";
+import { Ben10Card } from "@/components/ui/Ben10Card";
 
 export const VillainsSection = () => {
     return (
@@ -19,7 +20,7 @@ export const VillainsSection = () => {
         <section className="grid gap-2.5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
           {
             villains_data.map((villain)=>{
-              return <VillainCard key={villain.id} villain={villain}/>
+              return <Ben10Card key={villain.id} character={villain}/>
             })
           }
         </section>

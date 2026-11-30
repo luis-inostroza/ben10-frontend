@@ -1,5 +1,6 @@
-import { HeroCard } from "@/components/ui/HeroCard"
+// import { HeroCard } from "@/components/ui/HeroCard"
 import { heroes_mock_data as heroes_data } from "@/app/mocks/mock.data"
+import { Ben10Card } from "@/components/ui/Ben10Card"
 
 export const HeroesSection = () => {
   return (
@@ -16,10 +17,10 @@ export const HeroesSection = () => {
           className="h-1 w-24 rounded-full bg-linear-to-r from-primary to-transparent shadow-[0_0_16px_var(--primary)]"
         />
       </header>
-      <section className="grid gap-2.5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
+      <section className="grid gap-2.5 grid-cols-[repeat(auto-fill,minmax(300px,1fr))]">
         {
           heroes_data.map((hero)=>{
-            return <HeroCard key={hero.id} hero={hero}/>
+            return <Ben10Card key={hero.id} character={hero}/>
           })
         }
       </section>
