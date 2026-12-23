@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { use, useEffect, useRef, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import type {
   Ben10CharacterContract,
@@ -6,27 +6,10 @@ import type {
   Category,
 } from "@/app/api/interfaces/aliens.interface";
 import { Star, StarOff } from "lucide-react";
-
-const getFavorites = (): Ben10CharacterContract[] => {
-  try {
-    const favorites = localStorage.getItem("favorites");
-    return favorites ? JSON.parse(favorites) : [];
-  } catch {
-    return [];
-  }
-};
-const toggleFavorite = (
-  char: Ben10CharacterContract,
-  isFavorite: boolean,
-): Ben10CharacterContract[] => {
-  const favorites = getFavorites();
-
-  if (isFavorite) {
-    return favorites.filter((item) => item.id !== char.id);
-  }
-
-  return [...favorites, char];
-};
+import {
+  FavoriteContext,
+  type FavoriteContextContract,
+} from "@/app/context/FavoriteContext";
 
 const CHARACTER_STYLES: Record<Category, CardClassStylesProps> = {
   alien: {
@@ -67,31 +50,38 @@ interface Props {
   character: Ben10CharacterContract;
 }
 export function Ben10Card({ character }: Props) {
+  const { favorites, setFavorites } = use<FavoriteContextContract>(FavoriteContext);
+
   const originalName = character.name.originalName;
   const latinSpanishName = character.name.latinSpanishName;
   const styles = CHARACTER_STYLES[character.category];
   const descriptionId = `${character.category}-description-${character.id}`;
   const [descriptionOpen, setDescriptionOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
-  const [isFavorite, setIsFavorite] = useState(() =>
-    getFavorites().some((item) => item.id === character.id),
+  const isFavorite = favorites.some(
+    (item) =>
+      item.id === character.id && item.category === character.category,
   );
-  const handleStarClick = () => {
-    const nextValue = !isFavorite;
-    
-    localStorage.setItem(
-      "favorites",
-      JSON.stringify(toggleFavorite(character, isFavorite)),
+
+  const toggleFavorite = (char: Ben10CharacterContract) => {
+    const alreadyFavorite = favorites.some(
+      (item) => item.id === char.id && item.category === char.category,
     );
-    
-    return setIsFavorite(nextValue);
+    const nextFavorites = alreadyFavorite
+      ? favorites.filter(
+          (item) =>
+            item.id !== char.id || item.category !== char.category,
+        )
+      : [...favorites, char];
+
+    localStorage.setItem("favorites", JSON.stringify(nextFavorites));
+    setFavorites(nextFavorites);
   };
 
-  // useEffect(()=>{
-  //   //* HECHO
-  //   localStorage.setItem('favorites', JSON.stringify(toggleFavoritesFromLocalStorage(isFavorite,character)));
-  // },[isFavorite]);
-  //TODO acá debe ir a buscar siempre el character al local Storage para saber si está en favorites
+  const handleStarClick = () => {
+    toggleFavorite(character);
+  };
+
   useEffect(() => {
     const el = rootRef.current;
     if (!el) return;

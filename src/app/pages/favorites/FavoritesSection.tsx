@@ -1,9 +1,14 @@
-import type { Ben10CharacterContract } from "@/app/api/interfaces/aliens.interface";
-import { useEffect, useState } from "react";
+// import type { Ben10CharacterContract } from "@/app/api/interfaces/aliens.interface";
+import { use } from "react";
 // import { filterFavType, type favTypes } from "./favorites.filter";
 import { Ben10Card } from "@/components/ui/Ben10Card";
 
+import { FavoriteContext, type FavoriteContextContract } from "@/app/context/FavoriteContext";
+import type { Ben10CharacterContract } from "@/app/api/interfaces/aliens.interface";
+
 export const FavoritesSection = () => {
+
+  const {favorites} = use<FavoriteContextContract>(FavoriteContext);
 
   return (
     <>
@@ -20,13 +25,19 @@ export const FavoritesSection = () => {
         />
       </header>
       <section className="grid gap-2.5 grid-cols-[repeat(auto-fill,minmax(300px,1fr))]">
-        {/* {favorites.length > 0 ? (
+        {favorites.length > 0 ? (
           favorites.map((favoriteChar: Ben10CharacterContract) => {
-            return <Ben10Card character={favoriteChar} key={+favoriteChar.id} />;
+            return (
+              <Ben10Card
+                character={favoriteChar}
+                key={`${favoriteChar.category}-${favoriteChar.id}`}
+              />
+            );
           })
         ) : (
-        )} */}
+
         <div>no hay favoritos</div>
+        )}
 
       </section>
     </>
