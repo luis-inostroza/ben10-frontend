@@ -5,6 +5,7 @@ import { Atom, Menu, Shield, Skull, Star, X } from "lucide-react";
 import { SidebarButton } from "./ui/SidebarButton";
 import { Link, Outlet } from "react-router";
 import { FavoriteContextProvider } from "@/app/context/FavoriteContext";
+import { Button } from "./ui/button";
 // import bg from "/omnitrix-bg.mp4";
 
 const items = [
@@ -69,9 +70,11 @@ export function AppShell() {
               <SidebarButton key={to} to={to} label={label} Icon={Icon} />
             ))}
           </nav>
-          <p className="mt-auto hidden px-2 text-xs text-muted-foreground md:block">
-            It's hero time!
-          </p>
+          <Link to={'/credits'} className="mt-auto w-fit">
+          <Button variant={"link"} className="hidden px-2 text-md text-muted-foreground md:block hover:cursor-pointer">
+            Créditos
+          </Button>
+          </Link>
         </aside>
         <main className="px-4 pb-4 pt-24 md:py-8 md:pl-72 md:pr-8">
           <Outlet />
