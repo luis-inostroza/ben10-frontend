@@ -13,18 +13,13 @@ export interface Name {
   latinSpanishName?: string;
 }
 
-// export interface Hero {
-//   id:          number;
-//   name:        string;
-//   img:         string;
-//   description: string;
-//   species:     string;
-// }
-// export interface Villain {
-//   id:          number;
-//   name:        string;
-//   img:         string;
-//   description: string;
-//   species:     string;
-// }
-
+export interface CardClassStylesProps {
+    card: string;
+    imagePanel: string;
+    badge: string;
+    image: string;
+    title: string;
+    originalName: string;
+    descriptionPanel: string;
+    description: string;
+}

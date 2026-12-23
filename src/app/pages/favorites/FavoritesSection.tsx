@@ -4,15 +4,6 @@ import { useEffect, useState } from "react";
 import { Ben10Card } from "@/components/ui/Ben10Card";
 
 export const FavoritesSection = () => {
-  const [favorites, setFavorites] = useState<Ben10CharacterContract[] | []>([]);
-
-  useEffect(() => {
-    const favorites = localStorage.getItem("favorites");
-    if (favorites) {
-      const newFavorites = JSON.parse(favorites);
-      setFavorites(newFavorites);
-    }
-  }, [favorites]);
 
   return (
     <>
@@ -28,17 +19,15 @@ export const FavoritesSection = () => {
           className="h-1 w-24 rounded-full bg-linear-to-r from-primary to-transparent shadow-[0_0_16px_var(--primary)]"
         />
       </header>
-      <section className="grid gap-2.5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
-        {favorites.length > 0 ? (
+      <section className="grid gap-2.5 grid-cols-[repeat(auto-fill,minmax(300px,1fr))]">
+        {/* {favorites.length > 0 ? (
           favorites.map((favoriteChar: Ben10CharacterContract) => {
-            return <Ben10Card character={favoriteChar} key={favoriteChar.id} />;
+            return <Ben10Card character={favoriteChar} key={+favoriteChar.id} />;
           })
         ) : (
-          <div>no hay favoritos</div>
-        )}
-        {
-          //TODO agregar favoritos desde localStorage
-        }
+        )} */}
+        <div>no hay favoritos</div>
+
       </section>
     </>
   );

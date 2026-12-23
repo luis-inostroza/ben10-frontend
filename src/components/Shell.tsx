@@ -47,6 +47,7 @@ export function AppShell(){
         <p className="mt-auto hidden px-2 text-xs text-muted-foreground md:block">It's hero time!</p>
       </aside>
       <main className="px-4 pb-4 pt-24 md:py-8 md:pl-72 md:pr-8">
+        
         <Outlet/>
       </main>
     </div>
