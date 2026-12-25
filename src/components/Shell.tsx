@@ -1,6 +1,4 @@
-// import { Link } from "@tanstack/react-router";
-
-import { useState } from "react";
+import { useState,Suspense } from "react";
 import { Atom, Menu, Shield, Skull, Star, X,BadgeCheckIcon } from "lucide-react";
 import { SidebarButton } from "./ui/SidebarButton";
 import { Link, Outlet } from "react-router";
@@ -81,7 +79,15 @@ export function AppShell() {
           </Link>
         </aside>
         <main className="px-4 pb-4 pt-24 md:py-8 md:pl-72 md:pr-8">
-          <Outlet />
+          <Suspense
+            fallback={
+              <p className="text-sm text-muted-foreground">
+                Cargando sección...
+              </p>
+            }
+          >
+            <Outlet />
+          </Suspense>
         </main>
       </div>
     </FavoriteContextProvider>
