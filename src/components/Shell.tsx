@@ -1,18 +1,18 @@
 // import { Link } from "@tanstack/react-router";
 
 import { useState } from "react";
-import { Atom, Menu, Shield, Skull, Star, X } from "lucide-react";
+import { Atom, Menu, Shield, Skull, Star, X,BadgeCheckIcon } from "lucide-react";
 import { SidebarButton } from "./ui/SidebarButton";
 import { Link, Outlet } from "react-router";
 import { FavoriteContextProvider } from "@/app/context/FavoriteContext";
 import { Button } from "./ui/button";
-// import bg from "/omnitrix-bg.mp4";
 
 const items = [
   { to: "/aliens", label: "Aliens", icon: Atom },
   { to: "/heroes", label: "Heroes", icon: Shield },
   { to: "/villains", label: "Villains", icon: Skull },
   { to: "/favorites", label: "Favorites", icon: Star },
+  { to: "/admin", label: "Admin", icon: BadgeCheckIcon},
 ] as const;
 
 export function AppShell() {
@@ -29,7 +29,6 @@ export function AppShell() {
           loop
           playsInline
         />
-        {/* <div className="fixed inset-0 -z-10 bg-background/60" /> */}
         <aside className="glass fixed left-4 right-4 top-4 z-10 flex h-20 items-center justify-between rounded-3xl px-3 py-2 md:bottom-4 md:right-auto md:h-auto md:w-60 md:flex-col md:items-stretch md:justify-start md:gap-3 md:px-4 md:py-6">
           <Link
             to="/"
@@ -66,9 +65,14 @@ export function AppShell() {
             className={`${mobileMenuOpen ? "flex" : "hidden"} absolute left-0 right-0 top-full mt-2 flex-col gap-2 rounded-2xl border border-sidebar-border bg-slate-950/95 p-2 shadow-lg backdrop-blur-xl md:static md:mt-0 md:flex md:rounded-none md:border-0 md:bg-transparent md:p-0 md:shadow-none md:backdrop-blur-none`}
             onClick={() => setMobileMenuOpen(false)}
           >
-            {items.map(({ to, label, icon: Icon }) => (
-              <SidebarButton key={to} to={to} label={label} Icon={Icon} />
+            {
+            items.map(({ to, label, icon: Icon }) =>(
+            <>
+            {to === '/admin' && <div className="w-full h-0.5 bg-green-200/40"></div>} 
+            <SidebarButton key={to} to={to} label={label} Icon={Icon} />
+            </>
             ))}
+
           </nav>
           <Link to={'/credits'} className="mt-auto w-fit">
           <Button variant={"link"} className="hidden px-2 text-md text-muted-foreground md:block hover:cursor-pointer">

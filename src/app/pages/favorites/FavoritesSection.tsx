@@ -6,7 +6,7 @@ import { Ben10Card } from "@/components/ui/Ben10Card";
 import { FavoriteContext, type FavoriteContextContract } from "@/app/context/FavoriteContext";
 import type { Ben10CharacterContract } from "@/app/api/interfaces/aliens.interface";
 
-export const FavoritesSection = () => {
+const FavoritesSection = () => {
 
   const {favorites} = use<FavoriteContextContract>(FavoriteContext);
 
@@ -43,3 +43,4 @@ export const FavoritesSection = () => {
     </>
   );
 };
+export default FavoritesSection;

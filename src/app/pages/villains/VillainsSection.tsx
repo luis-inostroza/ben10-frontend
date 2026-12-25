@@ -2,7 +2,7 @@
 import { villains_mock_data as villains_data } from "@/app/mocks/mock.data";
 import { Ben10Card } from "@/components/ui/Ben10Card";
 
-export const VillainsSection = () => {
+const VillainsSection = () => {
     return (
       <>
         <header className="mb-8 space-y-3">
@@ -26,4 +26,6 @@ export const VillainsSection = () => {
         </section>
       </>
     )
-}
+};
+
+export default VillainsSection;

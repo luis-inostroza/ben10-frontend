@@ -2,7 +2,7 @@ import { aliens_mock_data as aliens_data } from "@/app/mocks/mock.data";
 // import { AlienCard } from "@/components/ui/AlienCard";
 import { Ben10Card } from "@/components/ui/Ben10Card";
 
-export const AliensSection = () => {
+const AliensSection = () => {
   return (
     <>
       <header className="mb-8 space-y-3">
@@ -28,3 +28,5 @@ export const AliensSection = () => {
     </>
   );
 };
+
+export default AliensSection;

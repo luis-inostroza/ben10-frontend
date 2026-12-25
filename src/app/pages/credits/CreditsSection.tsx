@@ -41,7 +41,7 @@ function ResourceLink({ label, url, description }: CreditLink) {
   );
 }
 
-export function CreditsSection({ videoUrl, wikiUrl, toolsUrl }: CreditsProps) {
+function CreditsSection({ videoUrl, wikiUrl, toolsUrl }: CreditsProps) {
   const sources: readonly CreditLink[] = [
     {
       label: "Video de fondo",
@@ -93,4 +93,4 @@ export function CreditsSection({ videoUrl, wikiUrl, toolsUrl }: CreditsProps) {
   );
 }
 
-export const Credits = CreditsSection;
+export default CreditsSection;

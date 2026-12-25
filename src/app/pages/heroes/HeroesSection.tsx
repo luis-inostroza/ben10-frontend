@@ -2,7 +2,7 @@
 import { heroes_mock_data as heroes_data } from "@/app/mocks/mock.data"
 import { Ben10Card } from "@/components/ui/Ben10Card"
 
-export const HeroesSection = () => {
+const HeroesSection = () => {
   return (
     <>
       <header className="mb-8 space-y-3">
@@ -27,3 +27,5 @@ export const HeroesSection = () => {
     </>
   )
 }
+
+export default HeroesSection;
