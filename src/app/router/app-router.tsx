@@ -3,6 +3,8 @@ import { HeroSection } from "../pages/main/HeroSection";
 import { AppShell } from "@/components/Shell";
 // import { AdminSection } from "../admin/pages/AdminSection";
 import { lazy } from "react";
+import { UploadingForm } from "../admin/pages/UploadingForm";
+import { AdminLogin } from "../admin/pages/auth/AdminLogin";
 
 const HeroesSection = lazy(()=>import("../pages/heroes/HeroesSection"));
 const AliensSection = lazy(()=>import("../pages/aliens/AliensSection"));
@@ -40,9 +42,9 @@ export const AppRouter = createBrowserRouter([
         element: <CreditsSection/>
       },
       {
-        path:"/admin",
+        path:"/admin/auth",
         element: <AdminSection/>
-      }
+      },
     ],
   },
 ]);

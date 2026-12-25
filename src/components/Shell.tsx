@@ -10,7 +10,7 @@ const items = [
   { to: "/heroes", label: "Heroes", icon: Shield },
   { to: "/villains", label: "Villains", icon: Skull },
   { to: "/favorites", label: "Favorites", icon: Star },
-  { to: "/admin", label: "Admin", icon: BadgeCheckIcon},
+  { to: "/admin/auth", label: "Admin", icon: BadgeCheckIcon},
 ] as const;
 
 export function AppShell() {
@@ -66,7 +66,7 @@ export function AppShell() {
             {
             items.map(({ to, label, icon: Icon }) =>(
             <>
-            {to === '/admin' && <div className="w-full h-0.5 bg-green-200/40"></div>} 
+            {to === '/admin/auth' && <div className="w-full h-0.5 bg-green-200/40"></div>} 
             <SidebarButton key={to} to={to} label={label} Icon={Icon} />
             </>
             ))}
